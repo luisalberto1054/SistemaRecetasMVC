@@ -1,0 +1,20 @@
+@model SistemaRecetasMVC.Models.Receta
+@{
+    ViewData["Title"] = "Eliminar Recetas";
+}
+<h1>Eliminar Recetas</h1>
+<h3>¿Está seguro que desea eliminar este registro?</h3>
+<div>
+    <dl class="row">
+<dt class="col-sm-2">RecetaId</dt><dd class="col-sm-10">@Model.RecetaId</dd>
+<dt class="col-sm-2">Nombre</dt><dd class="col-sm-10">@Model.Nombre</dd>
+<dt class="col-sm-2">Descripcion</dt><dd class="col-sm-10">@Model.Descripcion</dd>
+<dt class="col-sm-2">TiempoPreparacion</dt><dd class="col-sm-10">@Model.TiempoPreparacion</dd>
+<dt class="col-sm-2">Dificultad</dt><dd class="col-sm-10">@Model.Dificultad</dd>
+    </dl>
+    <form asp-action="Delete" method="post">
+        <input type="hidden" asp-for="RecetaId" />
+        <button type="submit" class="btn btn-danger">Eliminar</button>
+        <a class="btn btn-secondary" href="/Recetas">Cancelar</a>
+    </form>
+</div>

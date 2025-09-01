@@ -1,0 +1,34 @@
+@model IEnumerable<SistemaRecetasMVC.Models.Usuario>
+@{
+    ViewData["Title"] = "Usuarios";
+}
+<h1>Usuarios</h1>
+<p><a class="btn btn-primary" href="/Usuarios/Create">Crear nuevo</a></p>
+<table class="table table-striped">
+    <thead>
+        <tr>
+                    <th>UsuarioId</th>
+                    <th>Nombre</th>
+                    <th>Apellido</th>
+                    <th>Email</th>
+                    <th>Rol</th>
+            <th></th>
+        </tr>
+    </thead>
+    <tbody>
+@foreach(var item in Model) {
+        <tr>
+                <td>@item.UsuarioId</td>
+                <td>@item.Nombre</td>
+                <td>@item.Apellido</td>
+                <td>@item.Email</td>
+                <td>@item.Rol</td>
+            <td>
+                <a class="btn btn-sm btn-secondary" href="/Usuarios/Edit/@{'item.UsuarioId'}">Editar</a>
+                <a class="btn btn-sm btn-info" href="/Usuarios/Details/@{ item.UsuarioId }">Detalles</a>
+                <a class="btn btn-sm btn-danger" href="/Usuarios/Delete/@{ item.UsuarioId }">Eliminar</a>
+            </td>
+        </tr>
+}
+    </tbody>
+</table>

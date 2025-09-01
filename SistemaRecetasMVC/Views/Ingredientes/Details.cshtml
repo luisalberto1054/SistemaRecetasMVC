@@ -1,0 +1,20 @@
+@model SistemaRecetasMVC.Models.Ingrediente
+@{
+    ViewData["Title"] = "Detalles Ingredientes";
+}
+<h1>Detalles Ingredientes</h1>
+<div class="row">
+    <div class="col-sm-8">
+        <dl class="row">
+<dt class="col-sm-2">IngredienteId</dt><dd class="col-sm-10">@Model.IngredienteId</dd>
+<dt class="col-sm-2">Nombre</dt><dd class="col-sm-10">@Model.Nombre</dd>
+<dt class="col-sm-2">Cantidad</dt><dd class="col-sm-10">@Model.Cantidad</dd>
+<dt class="col-sm-2">Unidad</dt><dd class="col-sm-10">@Model.Unidad</dd>
+<dt class="col-sm-2">Calorias</dt><dd class="col-sm-10">@Model.Calorias</dd>
+        </dl>
+        <p>
+            <a class="btn btn-secondary" href="/Ingredientes/Edit/@Model.IngredienteId">Editar</a>
+            <a class="btn btn-primary" href="/Ingredientes">Volver</a>
+        </p>
+    </div>
+</div>

@@ -1,0 +1,38 @@
+@model SistemaRecetasMVC.Models.RecetaIngrediente
+@{
+    ViewData["Title"] = "Crear RecetaIngredientes";
+}
+<h1>Crear RecetaIngredientes</h1>
+<form asp-action="Create" method="post">
+
+    <div class="mb-3">
+        <label asp-for="RecetaId" class="form-label"></label>
+        <select asp-for="RecetaId" asp-items="@(ViewData[""] as Microsoft.AspNetCore.Mvc.Rendering.SelectList)" class="form-select">
+            <option value="">-- Seleccione --</option>
+        </select>
+        <span asp-validation-for="RecetaId" class="text-danger"></span>
+    </div>
+
+    <div class="mb-3">
+        <label asp-for="IngredienteId" class="form-label"></label>
+        <select asp-for="IngredienteId" asp-items="@(ViewData[""] as Microsoft.AspNetCore.Mvc.Rendering.SelectList)" class="form-select">
+            <option value="">-- Seleccione --</option>
+        </select>
+        <span asp-validation-for="IngredienteId" class="text-danger"></span>
+    </div>
+
+    <div class="mb-3">
+        <label asp-for="Cantidad" class="form-label"></label>
+        <input asp-for="Cantidad" class="form-control" />
+        <span asp-validation-for="Cantidad" class="text-danger"></span>
+    </div>
+
+    <div class="mb-3">
+        <label asp-for="Unidad" class="form-label"></label>
+        <input asp-for="Unidad" class="form-control" />
+        <span asp-validation-for="Unidad" class="text-danger"></span>
+    </div>
+
+    <button type="submit" class="btn btn-primary">Guardar</button>
+    <a class="btn btn-secondary" href="/RecetaIngredientes">Cancelar</a>
+</form>
